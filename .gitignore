@@ -1,0 +1,11 @@
+/target
+.env
+.env.ollama
+/reports/*.json
+/reports/*.jsonl
+/traces
+Cargo.lock.bak
+
+# 个人学习材料（面向自己的学习路线，不对外公开）
+LEARNING_RUST.md
+NOTES.md

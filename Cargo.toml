@@ -1,0 +1,49 @@
+[package]
+name = "agentops-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "AgentOps-rs: 用 Rust 重写的多工具 Agent 运行时（并发工具调用 / 类型化工具契约 / 可观测 trace）"
+license = "MIT"
+
+[[bin]]
+name = "agentops-rs"
+path = "src/main.rs"
+
+[dependencies]
+# HTTP 客户端（OpenAI 兼容端点 + 工具后端）
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls", "gzip"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "signal"] }
+# 异步运行时 + HTTP
+futures = "0.3"
+# JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+# 错误
+thiserror = "2"
+anyhow = "1"
+# 异步 trait（工具 handler 需要动态分发）
+async-trait = "0.1"
+# 时间
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# 环境变量
+dotenvy = "0.15"
+# 随机 trace id
+rand = "0.8"
+# 正则（SSRF 防护、日期抽取）
+regex = "1"
+# URL 解析
+url = "2"
+# 数值格式化
+num-format = "0.4"
+
+[dev-dependencies]
+# 基准测试
+criterion = { version = "0.5", features = ["html_reports"] }
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
